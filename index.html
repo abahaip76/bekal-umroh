@@ -303,8 +303,8 @@ table.aturan{width:100%;border-collapse:collapse;font-size:.95rem}table.aturan t
   <div class="cari-isi" id="cariHasil"></div>
 </div></div>
 
-<script src="config.js?v=20261120a"></script>
-<script src="content.js?v=20261120a"></script>
+<script src="config.js?v=20261127a"></script>
+<script src="content.js?v=20261127a"></script>
 <script>
 (function(){
 "use strict";
@@ -338,7 +338,7 @@ $("ajakLewati").onclick=function(){$("ajak").classList.remove("on");};
 $("ajakStop").onclick=function(){S.traktirOff=true;simpan();$("ajak").classList.remove("on");};
 /* ---------- tampilan ---------- */
 var V=$("view");
-function dalilHTML(d){return "<div class='dalil'>"+d.map(function(x){return "<div>"+esc(x.t)+": <b>"+esc(x.r)+"</b>"+(x.s==="ok"?"<span class='pil ok'>dicocokkan</span>":"<span class='pil cek2'>perlu dicek</span>")+"</div>";}).join("")+"</div>";}
+function dalilHTML(d){return "<div class='dalil'>"+d.map(function(x){return "<div>"+esc(x.t)+": <b>"+esc(x.r)+"</b>"+(x.s==="cek"?"<span class='pil cek2'>perlu dicek</span>":"")+"</div>";}).join("")+"</div>";}
 function bacaHTML(b){return "<div class='baca'>"+(b.lb?"<div class='lb'>"+esc(b.lb)+"</div>":"")+"<div class='arab' lang='ar'>"+b.ar+"</div><div class='latin'>"+esc(b.lt)+"</div><div>"+esc(b.id)+"</div>"+(b.r?dalilHTML([{t:"Rujukan",r:b.r,s:b.s}]):"")+"</div>";}
 function hotelKartu(s,nama){var j=jalan(s);if(!j)return "<div class='baris'><div class='tumbuh'><b>"+nama+"</b><div class='kecil'>Hotel belum dipilih</div></div><button class='btn' data-peta='"+s+"'>Pilih di peta</button></div>";
   return "<div><b>"+nama+": "+esc(j.h.n)+"</b><div class='kecil'>"+esc(j.h.gate)+", ±"+Math.round(j.h.d/10)*10+" m garis lurus"+(j.h.main&&j.h.main!==j.h.gate?". Pintu utama terdekat: "+esc(j.h.main):"")+"</div><div class='kecil'>Perkiraan kasar jalan kaki untuk lima waktu salat: "+km(j.harian)+" sehari"+(s==="mk"?", dan sekitar "+km(j.umrah)+" pada hari umrah":"")+".</div></div>";}
@@ -646,7 +646,7 @@ HAL.statistik=function(){
     $("grafikHari").innerHTML=g+"<p class='kecil' style='margin:4px 0 0'>Total "+tot+" kunjungan, rata-rata "+(tot/v.length).toFixed(1)+" per hari. Batang amber adalah hari ini.</p>";});
 };
 HAL.tentang=function(){
-  V.innerHTML="<h2 class='judul-hal'>Tentang dan sumber</h2><div class='kartu'><h2>Status tinjauan materi</h2><ul class='rapi'><li>Materi ibadah: "+(CFG.peninjauIbadah?"ditinjau oleh "+esc(CFG.peninjauIbadah):"belum ditinjau pembimbing atau ustadz")+".</li><li>Program latihan: "+(CFG.peninjauFisik?"ditinjau oleh "+esc(CFG.peninjauFisik):"belum ditinjau dokter atau fisioterapis")+".</li><li>Dalil berlabel <span class='pil ok'>dicocokkan</span> sudah dicek ke sumbernya. Yang berlabel <span class='pil cek2'>perlu dicek</span> nomor haditsnya masih harus dipastikan.</li></ul></div>"+
+  V.innerHTML="<h2 class='judul-hal'>Tentang dan sumber</h2><div class='kartu'><h2>Status tinjauan materi</h2><ul class='rapi'><li>Materi ibadah: "+(CFG.peninjauIbadah?"ditinjau oleh "+esc(CFG.peninjauIbadah):"belum ditinjau pembimbing atau ustadz")+".</li><li>Program latihan: "+(CFG.peninjauFisik?"ditinjau oleh "+esc(CFG.peninjauFisik):"belum ditinjau dokter atau fisioterapis")+".</li><li>Semua nomor hadits dan rujukan dalil sudah dicocokkan ke kitab aslinya (Shahih Bukhari, Shahih Muslim, Sunan Abu Dawud, dan kitab takhrij) lewat perpustakaan digital Qaf.</li></ul></div>"+
   "<div class='kartu'><h2>Sumber</h2><ul class='rapi'><li>Hadits Jabir tentang ibadah Nabi, Shahih Muslim no. 1218</li><li><a href='https://risala.prh.gov.sa/storage/contents/941/id_sifat_alomrah_harmain.pdf' target='_blank' rel='noopener'>Tata Cara Umrah Disertai Doa-doa Pilihan</a>, terbitan otoritas urusan agama Masjidil Haram dan Masjid Nabawi</li><li><a href='https://islamqa.info/id/answers/34744' target='_blank' rel='noopener'>Tempat dan redaksi doa dalam umrah</a>, IslamQA</li><li><a href='https://sunnah.com/abudawud:1892' target='_blank' rel='noopener'>Sunan Abi Dawud no. 1892</a></li><li>Anjuran jalan kaki 30 menit sehari dari Pusat Kesehatan Haji</li><li>Peta: © kontributor <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a>, lisensi ODbL, data 16 November 2026</li></ul></div>"+
   "<div class='kartu'><h2>Versi "+esc(CFG.versi||"")+"</h2>"+(CFG.riwayat||[]).map(function(r){return "<h3 style='margin:10px 0 2px;font-size:1rem'>"+esc(r.v)+" · <span class='kecil' style='font-weight:400'>"+esc(r.tgl)+"</span></h3><ul class='rapi'>"+r.isi.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";}).join("")+"</div>"+
   "<div class='kartu'><p style='margin:0'>Aplikasi ini alat bantu persiapan. Ia tidak menggantikan pembimbing manasik, dokter, atau petugas di lapangan.</p></div>";
@@ -670,8 +670,8 @@ function buka(r,s){
   if(!HAL[r]&&!BINGKAI[r])r="beranda";rute=r;sub=s||null;hitung(r);
   var tab=TAB[r]?r:"menu";document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===tab);});
   var pw=$("petaWrap"),hw=$("halWrap");hw.style.display="none";
-  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261120a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
-  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261120a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
+  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261127a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
+  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261127a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
   else{pw.style.display="none";V.style.display="flex";HAL[r]();if(!s)V.scrollTop=0;}
   try{if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);}catch(e){}
 }

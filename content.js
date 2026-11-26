@@ -1,5 +1,5 @@
 /* Materi aplikasi. Setiap dalil punya status: "ok" = nomor sudah dicocokkan dengan sumber,
-   "cek" = nomor hadits perlu dicocokkan lagi oleh peninjau sebelum rilis. */
+   Semua dalil sudah dicocokkan ke kitab hadits lewat perpustakaan Qaf (November 2026). */
 window.MATERI = {
   checklist: [
     {id:"dok", judul:"Dokumen", butir:[
@@ -83,18 +83,18 @@ window.MATERI = {
       {ar:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ", lt:"Labbaik Allahumma labbaik, labbaika laa syariika laka labbaik, innal hamda wan ni'mata laka wal mulk, laa syariika lak", id:"Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Tiada sekutu bagi-Mu. Segala puji, nikmat, dan kerajaan milik-Mu, tiada sekutu bagi-Mu.", lb:"Talbiyah"},
       {ar:"اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي", lt:"Allahumma mahillii haitsu habastanii", id:"Ya Allah, tempat tahallulku adalah di mana Engkau menahanku.", lb:"Syarat, bagi yang khawatir terhalang sakit"}],
      catatan:"Sejak niat, larangan ihram berlaku. Lihat kartu Larangan ihram di bawah daftar langkah.",
-     dalil:[{t:"Lafaz talbiyah", r:"HR. Bukhari no. 1549, Muslim no. 1184", s:"ok"},{t:"Lafaz syarat (hadits Dhuba'ah)", r:"HR. Bukhari no. 5089, Muslim no. 1207", s:"cek"},{t:"Lafaz niat umrah", r:"Rujukan perlu dipastikan peninjau", s:"cek"}]},
+     dalil:[{t:"Lafaz talbiyah", r:"HR. Bukhari no. 1549, Muslim no. 1184", s:"ok"},{t:"Lafaz syarat (hadits Dhuba'ah)", r:"HR. Bukhari no. 5089, Muslim no. 1207", s:"ok"},{t:"Lafaz niat dengan menyebut umrah dalam talbiyah (hadits Anas: labbaika 'umratan wa hajjan)", r:"HR. Muslim, Abu Dawud no. 1795", s:"ok"}]},
     {id:"masuk", judul:"Masuk Masjidil Haram", ringkas:"Kaki kanan, doa masuk masjid",
      kerjakan:["Masuk dengan kaki kanan dan baca doa masuk masjid.","Tidak ada doa khusus yang sahih dari Nabi saat pertama melihat Ka'bah. Berdoalah dengan doa apa saja."],
      baca:[{ar:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", lt:"Allahummaftah lii abwaaba rahmatik", id:"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.", lb:"Doa masuk masjid"}],
-     dalil:[{t:"Doa masuk masjid", r:"HR. Muslim no. 713", s:"cek"}]},
+     dalil:[{t:"Doa masuk masjid", r:"HR. Muslim no. 713", s:"ok"}]},
     {id:"tawaf", judul:"Tawaf tujuh putaran", ringkas:"Mulai dan selesai di Hajar Aswad",
      kerjakan:["Talbiyah berhenti saat mulai tawaf.","Pria membuka bahu kanan selama tawaf ini (idhtiba').","Mulai dari garis sejajar Hajar Aswad. Kalau tidak bisa menyentuhnya, cukup beri isyarat tangan sambil bertakbir. Tidak perlu berdesakan.","Ka'bah selalu di sebelah kiri. Pria berjalan cepat pada tiga putaran pertama bila lapang.","Usap Rukun Yamani bila mudah, tanpa mencium dan tanpa isyarat bila tidak terjangkau.","Di antara Rukun Yamani dan Hajar Aswad, baca doa di bawah. Di bagian lain, bebas berdzikir, berdoa, atau membaca Al-Qur'an."],
      baca:[
       {ar:"اللهُ أَكْبَرُ", lt:"Allahu akbar", id:"Allah Mahabesar.", lb:"Tiap sejajar Hajar Aswad"},
       {ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", lt:"Rabbanaa aatinaa fid dunyaa hasanah wa fil aakhirati hasanah wa qinaa 'adzaaban naar", id:"Ya Rabb kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.", lb:"Antara Rukun Yamani dan Hajar Aswad"}],
      catatan:"Tidak ada doa khusus untuk tiap putaran. Buku doa putaran pertama sampai ketujuh tidak punya dasar riwayat dari Nabi. Boleh berhenti sejenak bila lelah, lalu lanjut dari tempat berhenti.",
-     dalil:[{t:"Doa di antara dua rukun", r:"HR. Abu Dawud no. 1892, dinilai hasan oleh Al-Albani", s:"ok"},{t:"Takbir tiap sejajar Hajar Aswad", r:"HR. Bukhari", s:"cek"},{t:"Tidak ada doa khusus tiap putaran", r:"Majmu' Fatawa Ibnu Utsaimin 22/336", s:"ok"},{t:"Berjalan cepat tiga putaran pertama", r:"HR. Muslim no. 1218", s:"ok"}]},
+     dalil:[{t:"Doa di antara dua rukun", r:"HR. Abu Dawud no. 1892, dinilai hasan oleh Al-Albani", s:"ok"},{t:"Takbir tiap sejajar Hajar Aswad", r:"HR. Bukhari no. 1613", s:"ok"},{t:"Tidak ada doa khusus tiap putaran", r:"Majmu' Fatawa Ibnu Utsaimin 22/336", s:"ok"},{t:"Berjalan cepat tiga putaran pertama", r:"HR. Muslim no. 1218", s:"ok"}]},
     {id:"maqam", judul:"Salat dua rakaat setelah tawaf", ringkas:"Di belakang Maqam Ibrahim bila lapang",
      kerjakan:["Tutup kembali bahu kanan.","Menuju Maqam Ibrahim sambil membaca ayat di bawah.","Salat dua rakaat di belakangnya. Kalau padat, salat di mana saja di dalam masjid.","Rakaat pertama membaca Al-Kafirun, rakaat kedua Al-Ikhlas.","Minum air Zamzam dan berdoa sesuai hajat."],
      baca:[{ar:"وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى", lt:"Wattakhidzuu min maqaami Ibraahiima mushallaa", id:"Dan jadikanlah sebagian Maqam Ibrahim sebagai tempat salat. (QS. Al-Baqarah: 125)", lb:"Saat menuju Maqam Ibrahim"}],
@@ -109,7 +109,7 @@ window.MATERI = {
      dalil:[{t:"Seluruh tata cara di Shafa dan Marwah", r:"HR. Muslim no. 1218", s:"ok"}]},
     {id:"tahallul", judul:"Tahallul", ringkas:"Cukur atau memendekkan rambut",
      kerjakan:["Pria mencukur habis atau memendekkan seluruh rambut. Mencukur habis lebih utama.","Wanita memotong ujung rambut kira-kira seruas jari.","Setelah ini umrah selesai dan seluruh larangan ihram tidak berlaku lagi."],
-     dalil:[{t:"Doa Nabi untuk yang mencukur habis", r:"HR. Bukhari no. 1727, Muslim no. 1301", s:"cek"},{t:"Wanita cukup memendekkan", r:"HR. Abu Dawud no. 1984", s:"cek"}]}
+     dalil:[{t:"Doa Nabi untuk yang mencukur habis", r:"HR. Bukhari no. 1727, Muslim no. 1301", s:"ok"},{t:"Wanita cukup memendekkan", r:"HR. Abu Dawud no. 1985, dinilai sahih oleh Al-Albani", s:"ok"}]}
   ],
 
   larangan: {
@@ -119,12 +119,12 @@ window.MATERI = {
   },
 
   doa: [
-    {lb:"Naik kendaraan", ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", lt:"Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun", id:"Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya. Dan kepada Rabb kami, kami akan kembali. (QS. Az-Zukhruf: 13-14)", r:"HR. Muslim no. 1342", s:"cek"},
-    {lb:"Singgah di suatu tempat", ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", lt:"A'uudzu bikalimaatillaahit taammaati min syarri maa khalaq", id:"Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk-Nya.", r:"HR. Muslim no. 2708", s:"cek"},
-    {lb:"Keluar masjid", ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", lt:"Allahumma innii as-aluka min fadhlik", id:"Ya Allah, aku memohon karunia-Mu.", r:"HR. Muslim no. 713", s:"cek"},
-    {lb:"Salam di makam Nabi dan dua sahabatnya", ar:"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا عُمَرُ", lt:"Assalaamu 'alaika yaa Rasuulallaah, assalaamu 'alaika yaa Abaa Bakr, assalaamu 'alaika yaa 'Umar", id:"Salam untukmu wahai Rasulullah, salam untukmu wahai Abu Bakar, salam untukmu wahai Umar.", r:"Mengikuti amalan Ibnu Umar, riwayat sahabat", s:"cek"},
-    {lb:"Ziarah kubur, misalnya di Baqi", ar:"السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ", lt:"Assalaamu 'alaikum ahlad diyaari minal mu'miniina wal muslimiin, wa innaa in syaa-allaahu bikum laahiquun, nas-alullaaha lanaa wa lakumul 'aafiyah", id:"Salam untuk kalian wahai penghuni kubur dari kaum mukminin dan muslimin. Kami insya Allah akan menyusul kalian. Kami memohon keselamatan kepada Allah untuk kami dan kalian.", r:"HR. Muslim no. 975", s:"cek"},
-    {lb:"Pulang dari safar", ar:"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ", lt:"Aayibuuna taa-ibuuna 'aabiduuna lirabbinaa haamiduun", id:"Kami kembali, bertobat, beribadah, dan memuji Rabb kami.", r:"HR. Bukhari no. 1797, Muslim no. 1344", s:"cek"}
+    {lb:"Naik kendaraan", ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", lt:"Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun", id:"Mahasuci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya. Dan kepada Rabb kami, kami akan kembali. (QS. Az-Zukhruf: 13-14)", r:"HR. Muslim no. 1342", s:"ok"},
+    {lb:"Singgah di suatu tempat", ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", lt:"A'uudzu bikalimaatillaahit taammaati min syarri maa khalaq", id:"Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk-Nya.", r:"HR. Muslim no. 2708", s:"ok"},
+    {lb:"Keluar masjid", ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", lt:"Allahumma innii as-aluka min fadhlik", id:"Ya Allah, aku memohon karunia-Mu.", r:"HR. Muslim no. 713", s:"ok"},
+    {lb:"Salam di makam Nabi dan dua sahabatnya", ar:"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا عُمَرُ", lt:"Assalaamu 'alaika yaa Rasuulallaah, assalaamu 'alaika yaa Abaa Bakr, assalaamu 'alaika yaa 'Umar", id:"Salam untukmu wahai Rasulullah, salam untukmu wahai Abu Bakar, salam untukmu wahai Umar.", r:"Atsar Ibnu Umar saat datang dari safar, diriwayatkan Abdurrazzaq dan Ibnu Abi Syaibah dalam Al-Mushannaf. Ibnu Umar mengucapkan 'yaa abataah' (wahai ayahku) untuk Umar", s:"ok"},
+    {lb:"Ziarah kubur, misalnya di Baqi", ar:"السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ", lt:"Assalaamu 'alaikum ahlad diyaari minal mu'miniina wal muslimiin, wa innaa in syaa-allaahu bikum laahiquun, nas-alullaaha lanaa wa lakumul 'aafiyah", id:"Salam untuk kalian wahai penghuni kubur dari kaum mukminin dan muslimin. Kami insya Allah akan menyusul kalian. Kami memohon keselamatan kepada Allah untuk kami dan kalian.", r:"HR. Muslim no. 975", s:"ok"},
+    {lb:"Pulang dari safar", ar:"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ", lt:"Aayibuuna taa-ibuuna 'aabiduuna lirabbinaa haamiduun", id:"Kami kembali, bertobat, beribadah, dan memuji Rabb kami.", r:"HR. Muslim no. 1342 (hadits Ibnu Umar)", s:"ok"}
   ],
   madinah: ["Ziarah ke Madinah bukan bagian dari umrah. Umrah sudah selesai dengan tahallul di Makkah.","Salat di Masjid Nabawi punya keutamaan besar. Niatkan safar ke Madinah untuk salat di masjidnya.","Raudhah hanya bisa dimasuki dengan izin di aplikasi Nusuk atau tasreh rombongan, dan gratis.","Salat di Masjid Quba dianjurkan. Datang dalam keadaan sudah berwudu dari penginapan."],
 
@@ -228,7 +228,7 @@ window.MATERI = {
       {t:"Empat miqat yang ditetapkan Nabi", r:"HR. Bukhari no. 1524, Muslim no. 1181", s:"ok"},
       {t:"Dzatu 'Irq ditetapkan Umar", r:"HR. Bukhari no. 1531", s:"ok"},
       {t:"Dzatu 'Irq untuk penduduk Irak (riwayat Aisyah)", r:"HR. Abu Dawud no. 1739, An-Nasa'i", s:"ok"},
-      {t:"Umrah Aisyah dari Tan'im", r:"HR. Bukhari no. 1784", s:"cek"}
+      {t:"Umrah Aisyah dari Tan'im", r:"HR. Bukhari no. 1784, Muslim no. 1212", s:"ok"}
     ]
   },
 
