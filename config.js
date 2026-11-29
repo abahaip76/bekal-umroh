@@ -3,8 +3,9 @@ window.APP_CONFIG = {
   name: "Bekal Umroh",
   tagline: "Persiapan, manasik, dan peta dalam satu aplikasi",
   /* Naikkan angka versi setiap kali ada pembaruan, lalu tambahkan catatannya di bagian paling atas riwayat. */
-  versi: "1.5.0",
+  versi: "1.6.0",
   riwayat: [
+    {v: "1.6.0", tgl: "29 November 2026", isi: ["Dokumen perjalanan: simpan foto paspor, visa, kartu vaksin, dan dokumen lain, dikunci PIN dan dienkripsi di HP sendiri"]},
     {v: "1.5.0", tgl: "27 November 2026", isi: ["Catatan tinjauan di halaman Manasik diringkas jadi tanda *, penjelasannya di halaman Tentang", "Semua rujukan hadits di Manasik, Doa, dan Miqat dicocokkan ke kitab aslinya; label \"perlu dicek\" dihapus", "Beberapa nomor hadits dirapikan (takbir di Hajar Aswad Bukhari 1613, wanita memendekkan rambut Abu Dawud 1985, doa pulang safar Muslim 1342)"]},
     {v: "1.4.0", tgl: "20 November 2026", isi: ["Agenda perjalanan: kegiatan tiap hari di Madinah dan Makkah, disusun dari contoh 9, 12, atau 14 hari lalu bisa diubah", "Kartu Hari ini di Beranda selama perjalanan, lengkap dengan centang dan pengingat larangan ihram pada hari umrah", "Penjelasan lima miqat beserta dalilnya di halaman Manasik", "Daftar belanja dan oleh-oleh", "Cadangan data: simpan dan pulihkan catatan saat ganti HP"]},
     {v: "1.3.0", tgl: "18 November 2026", isi: ["Tampilan baru: layar depan dengan ringkasan isi aplikasi, judul berhuruf serif, dan tema gelap atau terang mengikuti pengaturan HP", "Beranda: hitung mundur keberangkatan dan lingkaran kesiapan dalam satu kartu", "Pencarian cepat lewat tombol kaca pembesar untuk checklist, manasik, doa, koper, info, dan panduan darurat", "Hasil pencarian bisa diteruskan ke Peta untuk mencari pintu dan hotel", "Penghitung tawaf dan sa'i tidak lagi terpotong di layar HP yang sempit"]},

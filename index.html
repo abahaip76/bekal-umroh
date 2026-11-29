@@ -303,13 +303,13 @@ table.aturan{width:100%;border-collapse:collapse;font-size:.95rem}table.aturan t
   <div class="cari-isi" id="cariHasil"></div>
 </div></div>
 
-<script src="config.js?v=20261127b"></script>
-<script src="content.js?v=20261127b"></script>
+<script src="config.js?v=20261129a"></script>
+<script src="content.js?v=20261129a"></script>
 <script>
 (function(){
 "use strict";
 var CFG=window.APP_CONFIG||{},M=window.MATERI,$=function(i){return document.getElementById(i);};
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 /* ---------- simpanan di perangkat ---------- */
 var KEY="pu:state",S={tamu:false,user:null,tgl:"",cek:{},lat:{},man:{},kartu:{},hit:{t:0,s:0},aksi:0,traktirLast:0,traktirOff:false,lunakOff:false,hari:[],besar:false,aman:false,agenda:null,belanja:[]};
 function muat(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)for(var k in o)S[k]=o[k];}catch(e){}}
@@ -345,7 +345,7 @@ function hotelKartu(s,nama){var j=jalan(s);if(!j)return "<div class='baris'><div
 var GRUP_MENU=[
   ["Persiapan",[["persiapan","persiapan","Checklist persiapan","Dokumen sampai perlengkapan","cek"],["koper","koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","latihan","Latihan fisik","Program jalan 30 hari","lat"],["langkah","langkah","Langkah 28 hari","Jadwal latihan bergambar"]]],
   ["Ilmu dan panduan",[["manasik","manasik","Manasik umrah","Langkah demi langkah","man"],["doa","doa","Doa dan dzikir","Bacaan selama perjalanan"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
-  ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["peta","peta","Peta dan maket","Pintu, hotel, toilet"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]]
+  ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["peta","peta","Peta dan maket","Pintu, hotel, toilet"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","dokumen","Dokumen perjalanan","Paspor, visa, kartu vaksin"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]]
 ];
 function lencana(k){if(k==="cek"){var n=0,d=0;M.checklist.forEach(function(g){g.butir.forEach(function(b,i){n++;if(S.cek[g.id+i])d++;});});return d+"/"+n;}
   if(k==="lat"){var d2=0;for(var i=1;i<=30;i++)if(S.lat[i])d2++;return d2+"/30";}
@@ -588,7 +588,7 @@ HAL.akun=function(){
   var u=S.user,h="<h2 class='judul-hal'>Akun dan privasi</h2><div class='kartu'>";
   if(u)h+="<h2>"+esc(u.nama)+"</h2><p class='kecil'>"+esc(u.email)+" · masuk dengan Google</p><button class='btn' id='keluar'>Keluar</button>";
   else h+="<h2>Anda memakai aplikasi sebagai tamu</h2><p class='kecil'>"+(CFG.googleClientId?"Masuk dengan Google untuk menampilkan nama Anda di aplikasi.":"Login Google belum diaktifkan pada salinan aplikasi ini.")+"</p>"+(CFG.googleClientId?"<div id='gbtn2'></div>":"");
-  h+="</div><div class='kartu'><h2>Cadangan data</h2><p class='kecil' style='margin-top:0'>Semua catatan hanya ada di HP ini. Simpan cadangan sebelum ganti HP atau membersihkan browser, lalu pulihkan di HP baru.</p><div class='baris' id='cadWrap'><button class='btn' id='cadSimpan'>Simpan cadangan</button><button class='btn' id='cadPulih'>Pulihkan dari cadangan</button><input type='file' id='cadFile' accept='application/json,.json' hidden></div><p class='kecil' id='cadPesan' style='margin-bottom:0'></p>";
+  h+="</div><div class='kartu'><h2>Cadangan data</h2><p class='kecil' style='margin-top:0'>Semua catatan hanya ada di HP ini. Simpan cadangan sebelum ganti HP atau membersihkan browser, lalu pulihkan di HP baru. Foto dokumen tidak ikut dalam cadangan, demi keamanan.</p><div class='baris' id='cadWrap'><button class='btn' id='cadSimpan'>Simpan cadangan</button><button class='btn' id='cadPulih'>Pulihkan dari cadangan</button><input type='file' id='cadFile' accept='application/json,.json' hidden></div><p class='kecil' id='cadPesan' style='margin-bottom:0'></p>";
   h+="</div><div class='kartu'><h2>Data Anda</h2><ul class='rapi'><li>Centang, catatan latihan, hotel pilihan, dan isi Kartu perjalanan tersimpan di perangkat ini saja.</li><li>Bila Anda masuk dengan Google, aplikasi membaca nama, alamat email, dan foto profil, lalu menyimpannya di perangkat ini untuk sapaan. Data itu tidak dikirim ke server pengembang.</li>"+(CFG.goatcounterKode?"<li>Aplikasi menghitung jumlah kunjungan dan halaman yang dibuka lewat GoatCounter, tanpa cookie dan tanpa nama atau email. Pengembang hanya melihat angka total, termasuk berapa akun Google yang pernah login, tanpa tahu akun yang mana.</li>":"")+"<li>Ganti HP atau hapus data browser berarti catatan ikut hilang.</li></ul><div id='hapusWrap' style='margin-top:10px'><button class='btn bahaya' id='hapus'>Hapus semua data di perangkat ini</button></div></div>";
   V.innerHTML=h;
   if($("keluar"))$("keluar").onclick=function(){S.user=null;S.tamu=false;simpan();try{google.accounts.id.disableAutoSelect();}catch(e){}tampil();};
@@ -654,11 +654,100 @@ HAL.tentang=function(){
 HAL.menu=function(){
   var G=[["Persiapan",[["koper","koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","latihan","Latihan fisik","Program jalan 30 hari","lat"],["langkah","langkah","Langkah 28 hari","Jadwal latihan bergambar"]]],
     ["Ilmu dan panduan",[["doa","doa","Doa dan dzikir","Bacaan selama perjalanan"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
-    ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]],
+    ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","dokumen","Dokumen perjalanan","Paspor, visa, kartu vaksin"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]],
     ["Aplikasi",[["traktir","traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","akun","Akun dan privasi","Login dan data Anda"],["tentang","tentang","Tentang dan sumber","Status tinjauan dan rujukan"]]]];
   if(adalahAdmin()&&CFG.goatcounterKode)G.push(["Admin",[["statistik","statistik","Statistik","Kunjungan dan pengguna baru"]]]);
   V.innerHTML="<h2 class='judul-hal'>Menu</h2>"+G.map(function(g){return "<section class='grup'><div class='grup-judul'><span>"+esc(g[0])+"</span></div><div class='kisi-menu'>"+g[1].map(function(c){var l=c[4]?lencana(c[4]):"";return "<button class='mkartu' data-r='"+c[0]+"'>"+(l?"<span class='lencana'>"+l+"</span>":"")+"<img src='ikon/menu/"+c[1]+".svg' alt='' width='96' height='96' loading='lazy'><span class='teks'><b>"+esc(c[2])+"</b><small>"+esc(c[3])+"</small></span></button>";}).join("")+"</div></section>";}).join("");
 };
+/* ---------- dompet dokumen (terenkripsi, hanya di perangkat ini) ---------- */
+var DOK={db:null,kunci:null,daftar:null,tLepas:null,LAMA:180000,ITER:310000};
+var JENIS_DOK=["Paspor","Visa","Kartu vaksin meningitis","KTP","Tiket pesawat","Asuransi perjalanan","Kartu keluarga","Lainnya"];
+function dokBuka(){return new Promise(function(ok,gagal){if(DOK.db)return ok(DOK.db);if(!window.indexedDB)return gagal(new Error("idb"));
+  var r=indexedDB.open("bekal-umroh-dok",1);r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains("meta"))d.createObjectStore("meta");if(!d.objectStoreNames.contains("dok"))d.createObjectStore("dok",{keyPath:"id"});};
+  r.onsuccess=function(){DOK.db=r.result;ok(DOK.db);};r.onerror=function(){gagal(r.error);};});}
+function dokTx(st,mode,fn){return dokBuka().then(function(d){return new Promise(function(ok,gagal){var t=d.transaction(st,mode),s=t.objectStore(st),hasil;var q=fn(s);if(q)q.onsuccess=function(){hasil=q.result;};t.oncomplete=function(){ok(hasil);};t.onerror=t.onabort=function(){gagal(t.error);};});});}
+function dokAcak(n){return crypto.getRandomValues(new Uint8Array(n));}
+function dokTurunkan(sandi,garam){var e=new TextEncoder();return crypto.subtle.importKey("raw",e.encode(sandi),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:garam,iterations:DOK.ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
+function dokSandi(k,buf){var iv=dokAcak(12);return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,buf).then(function(c){return {iv:iv,c:c};});}
+function dokBaca(k,x){return crypto.subtle.decrypt({name:"AES-GCM",iv:x.iv},k,x.c);}
+function dokJson(k,o){return dokSandi(k,new TextEncoder().encode(JSON.stringify(o)));}
+function dokDariJson(k,x){return dokBaca(k,x).then(function(b){return JSON.parse(new TextDecoder().decode(b));});}
+function dokKunci(){DOK.kunci=null;DOK.daftar=null;clearTimeout(DOK.tLepas);document.querySelectorAll("[data-dokurl]").forEach(function(i){try{URL.revokeObjectURL(i.src);}catch(e){}});var o=$("dokLayar");if(o)o.remove();if(rute==="dokumen")HAL.dokumen();}
+function dokSegarkan(){clearTimeout(DOK.tLepas);if(DOK.kunci)DOK.tLepas=setTimeout(dokKunci,DOK.LAMA);}
+document.addEventListener("visibilitychange",function(){if(document.hidden&&DOK.kunci)dokKunci();});
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(DOK.kunci)dokSegarkan();},true);});
+function dokJeda(){try{var j=JSON.parse(localStorage.getItem("pu:dokSalah")||"{}");return j;}catch(e){return {};}}
+function dokGambar(file,maks,mutu){return new Promise(function(ok,gagal){var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,r=Math.min(1,maks/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*r);c.height=Math.round(h*r);
+    var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    c.toBlob(function(b){if(!b)return gagal(new Error("kanvas"));b.arrayBuffer().then(ok,gagal);},"image/jpeg",mutu);};
+  im.onerror=function(){URL.revokeObjectURL(u);gagal(new Error("gambar"));};im.src=u;});}
+function dokMuat(){return dokTx("dok","readonly",function(s){return s.getAll();}).then(function(rows){return Promise.all((rows||[]).map(function(r){return dokDariJson(DOK.kunci,r.info).then(function(i){return dokBaca(DOK.kunci,r.kecil).then(function(b){return {id:r.id,info:i,kecil:URL.createObjectURL(new Blob([b],{type:"image/jpeg"}))};});});}));}).then(function(L){L.sort(function(a,b){return (b.info.tgl||"").localeCompare(a.info.tgl||"");});DOK.daftar=L;});}
+HAL.dokumen=function(){
+  var h="<h2 class='judul-hal'>Dokumen perjalanan</h2>";
+  if(!window.crypto||!crypto.subtle||!window.indexedDB){V.innerHTML=h+"<div class='peringatan'>Browser ini tidak mendukung penyimpanan terenkripsi. Buka Bekal Umroh lewat Chrome atau Safari versi terbaru dengan alamat https.</div>";return;}
+  dokTx("meta","readonly",function(s){return s.get("kunci");}).then(function(meta){
+    if(!meta)return dokPasang(h);
+    if(!DOK.kunci)return dokMasuk(h,meta);
+    var tampil=function(){dokDaftar(h);};if(DOK.daftar)tampil();else{V.innerHTML=h+"<p class='kecil'>Membuka dokumen...</p>";dokMuat().then(tampil,function(){V.innerHTML=h+"<div class='peringatan'>Dokumen gagal dibuka.</div>";});}
+  },function(){V.innerHTML=h+"<div class='peringatan'>Penyimpanan di browser ini tidak bisa dipakai. Mode penyamaran (incognito) biasanya memblokirnya.</div>";});
+};
+function dokInfoAman(){return "<div class='kartu'><h2>Seberapa aman?</h2><ul class='rapi'><li>Gambar dikunci (dienkripsi AES-256) dengan PIN Anda sebelum disimpan, dan hanya ada di HP ini. Tidak dikirim ke server, tidak ikut login Google, tidak ikut berkas cadangan.</li><li>Lokasi dan info kamera di foto dibuang saat disimpan.</li><li>Dokumen terkunci lagi saat Anda pindah aplikasi atau 3 menit tidak menyentuh layar.</li><li>PIN tidak bisa dipulihkan. Lupa PIN berarti dokumen harus dihapus dan difoto ulang.</li><li>Ini salinan cadangan. Tetap bawa dokumen asli, dan simpan juga fotokopinya terpisah di tas.</li></ul></div>";}
+function dokPasang(h){
+  V.innerHTML=h+"<p class='kecil' style='margin:0'>Simpan foto paspor, visa, kartu vaksin, dan dokumen lain. Berguna bila dokumen asli hilang atau diminta petugas travel.</p><div class='kartu'><h2>Buat PIN dokumen</h2><p class='kecil' style='margin-top:0'>Minimal 6 angka atau huruf. Jangan pakai tanggal lahir atau 123456.</p>"+
+  "<label class='isian'>PIN baru<input id='dkP1' type='password' inputmode='numeric' autocomplete='new-password' maxlength='32'></label><label class='isian'>Ulangi PIN<input id='dkP2' type='password' inputmode='numeric' autocomplete='new-password' maxlength='32'></label><p class='kecil' id='dkPesan' style='color:var(--awas);min-height:1.2em'></p><button class='btn utama' id='dkBuat'>Buat PIN</button></div>"+dokInfoAman();
+  $("dkBuat").onclick=function(){var a=$("dkP1").value,b=$("dkP2").value,p=$("dkPesan");
+    if(a.length<6){p.textContent="PIN minimal 6 karakter.";return;}if(/^(\d)\1+$/.test(a)||"0123456789".indexOf(a)>=0||"9876543210".indexOf(a)>=0){p.textContent="PIN terlalu mudah ditebak.";return;}if(a!==b){p.textContent="Kedua PIN tidak sama.";return;}
+    p.textContent="";this.disabled=true;this.textContent="Menyiapkan...";var garam=dokAcak(16);
+    dokTurunkan(a,garam).then(function(k){return dokJson(k,{app:"bekal-umroh"}).then(function(cek){return dokTx("meta","readwrite",function(s){return s.put({garam:garam,cek:cek},"kunci");}).then(function(){DOK.kunci=k;DOK.daftar=[];dokSegarkan();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}HAL.dokumen();});});}).catch(function(){p.textContent="Gagal membuat PIN di browser ini.";$("dkBuat").disabled=false;$("dkBuat").textContent="Buat PIN";});};
+}
+function dokMasuk(h,meta){
+  V.innerHTML=h+"<div class='kartu'><h2>Dokumen terkunci</h2><label class='isian'>Masukkan PIN<input id='dkPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='32'></label><p class='kecil' id='dkPesan' style='color:var(--awas);min-height:1.2em'></p><button class='btn utama' id='dkMasuk'>Buka</button> <button class='btn polos' id='dkLupa'>Lupa PIN?</button></div>";
+  var pin=$("dkPin");setTimeout(function(){pin.focus();},50);pin.onkeydown=function(e){if(e.key==="Enter")$("dkMasuk").click();};
+  $("dkMasuk").onclick=function(){var j=dokJeda(),now=Date.now(),p=$("dkPesan"),btn=this;
+    if(j.sampai&&now<j.sampai){p.textContent="Terlalu sering salah. Coba lagi dalam "+Math.ceil((j.sampai-now)/1000)+" detik.";return;}
+    btn.disabled=true;btn.textContent="Memeriksa...";
+    dokTurunkan(pin.value,meta.garam).then(function(k){return dokDariJson(k,meta.cek).then(function(o){if(!o||o.app!=="bekal-umroh")throw 0;try{localStorage.removeItem("pu:dokSalah");}catch(e){}DOK.kunci=k;DOK.daftar=null;dokSegarkan();HAL.dokumen();});}).catch(function(){
+      var n=(j.n||0)+1,t=n>=5?Math.min(300,30*Math.pow(2,n-5))*1000:0;try{localStorage.setItem("pu:dokSalah",JSON.stringify({n:n,sampai:t?Date.now()+t:0}));}catch(e){}
+      p.textContent=t?"PIN salah. Tunggu "+(t/1000)+" detik sebelum mencoba lagi.":"PIN salah.";pin.value="";btn.disabled=false;btn.textContent="Buka";});};
+  $("dkLupa").onclick=function(){$("dkPesan").innerHTML="";var w=document.createElement("div");w.innerHTML="<p style='margin:10px 0 8px'>PIN tidak bisa dipulihkan, karena tidak ada salinannya di mana pun. Satu-satunya cara adalah menghapus semua dokumen lalu membuat PIN baru.</p><button class='btn bahaya' id='dkHapusSemua'>Hapus semua dokumen</button> <button class='btn' id='dkBatal'>Batal</button>";this.parentNode.appendChild(w);this.remove();
+    $("dkBatal").onclick=function(){HAL.dokumen();};$("dkHapusSemua").onclick=function(){dokTx("dok","readwrite",function(s){return s.clear();}).then(function(){return dokTx("meta","readwrite",function(s){return s.clear();});}).then(function(){try{localStorage.removeItem("pu:dokSalah");}catch(e){}dokKunci();HAL.dokumen();});};};
+}
+function dokDaftar(h){
+  var L=DOK.daftar||[];
+  h+="<div style='display:flex;gap:8px;flex-wrap:wrap'><label class='btn utama' style='cursor:pointer'>+ Tambah foto dokumen<input type='file' accept='image/*' id='dkFile' style='display:none'></label><button class='btn' id='dkTutup'>Kunci sekarang</button></div>";
+  h+="<div id='dkTambah'></div>";
+  if(!L.length)h+="<div class='kartu'><p style='margin:0'>Belum ada dokumen. Foto paspor halaman identitas, visa, dan kartu vaksin meningitis lebih dulu, karena tiga ini yang paling sering diminta.</p></div>";
+  else h+="<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px'>"+L.map(function(d,i){return "<button class='kartu' data-dk='"+i+"' style='padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;margin:0'><img data-dokurl src='"+d.kecil+"' alt='' style='width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block'><b style='display:block;margin-top:6px;font-size:.92rem'>"+esc(d.info.label)+"</b><span class='kecil'>"+esc(d.info.jenis||"")+"</span></button>";}).join("")+"</div>";
+  h+="<details class='kartu'><summary style='cursor:pointer;font-weight:600'>Ganti PIN</summary><label class='isian'>PIN lama<input id='dkLama' type='password' autocomplete='current-password' maxlength='32'></label><label class='isian'>PIN baru<input id='dkBaru1' type='password' autocomplete='new-password' maxlength='32'></label><label class='isian'>Ulangi PIN baru<input id='dkBaru2' type='password' autocomplete='new-password' maxlength='32'></label><p class='kecil' id='dkGPesan' style='min-height:1.2em'></p><button class='btn' id='dkGanti'>Simpan PIN baru</button></details>"+dokInfoAman();
+  V.innerHTML=h;
+  $("dkTutup").onclick=function(){dokKunci();};
+  V.querySelectorAll("[data-dk]").forEach(function(b){b.onclick=function(){dokLihat(L[+b.getAttribute("data-dk")]);};});
+  $("dkFile").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+    $("dkTambah").innerHTML="<div class='kartu'><label class='isian'>Jenis dokumen<select id='dkJenis' style='border:1px solid var(--garis);border-radius:12px;padding:11px 12px;background:var(--kartu2);color:var(--tinta);font-size:1rem'>"+JENIS_DOK.map(function(j){return "<option>"+esc(j)+"</option>";}).join("")+"</select></label><label class='isian'>Nama (misalnya Paspor Ibu)<input id='dkLabel' maxlength='60' autocomplete='off'></label><p class='kecil' id='dkTPesan' style='min-height:1.2em'></p><button class='btn utama' id='dkSimpan'>Simpan terkunci</button> <button class='btn' id='dkBatalT'>Batal</button></div>";
+    $("dkBatalT").onclick=function(){$("dkTambah").innerHTML="";};
+    $("dkSimpan").onclick=function(){var jenis=$("dkJenis").value,label=$("dkLabel").value.trim()||jenis,btn=this;btn.disabled=true;btn.textContent="Mengunci...";var k=DOK.kunci;if(!k){HAL.dokumen();return;}
+      Promise.all([dokGambar(f,2000,.86),dokGambar(f,360,.7)]).then(function(g){return Promise.all([dokJson(k,{label:label,jenis:jenis,tgl:new Date().toISOString()}),dokSandi(k,g[1]),dokSandi(k,g[0])]);})
+      .then(function(e){var id=Array.from(dokAcak(9)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");return dokTx("dok","readwrite",function(s){return s.put({id:id,info:e[0],kecil:e[1],penuh:e[2]});});})
+      .then(function(){aksi();DOK.daftar=null;HAL.dokumen();},function(){$("dkTPesan").textContent="Gambar gagal disimpan. Coba foto lain, atau kosongkan sedikit memori HP.";btn.disabled=false;btn.textContent="Simpan terkunci";});};};
+  $("dkGanti").onclick=function(){var a=$("dkLama").value,b=$("dkBaru1").value,c=$("dkBaru2").value,p=$("dkGPesan"),btn=this;p.style.color="var(--awas)";
+    if(b.length<6){p.textContent="PIN baru minimal 6 karakter.";return;}if(b!==c){p.textContent="PIN baru tidak sama.";return;}
+    btn.disabled=true;btn.textContent="Mengunci ulang...";var lamaK,baruK,garam=dokAcak(16);
+    dokTx("meta","readonly",function(s){return s.get("kunci");}).then(function(m){return dokTurunkan(a,m.garam).then(function(k){lamaK=k;return dokDariJson(k,m.cek);});})
+    .then(function(){return dokTurunkan(b,garam);}).then(function(k){baruK=k;return dokTx("dok","readonly",function(s){return s.getAll();});})
+    .then(function(rows){return Promise.all(rows.map(function(r){return Promise.all(["info","kecil","penuh"].map(function(f){return dokBaca(lamaK,r[f]).then(function(x){return dokSandi(baruK,x);});})).then(function(e){return {id:r.id,info:e[0],kecil:e[1],penuh:e[2]};});}));})
+    .then(function(baru){return dokJson(baruK,{app:"bekal-umroh"}).then(function(cek){return dokBuka().then(function(d){return new Promise(function(ok,gagal){var t=d.transaction(["meta","dok"],"readwrite");baru.forEach(function(r){t.objectStore("dok").put(r);});t.objectStore("meta").put({garam:garam,cek:cek},"kunci");t.oncomplete=ok;t.onerror=t.onabort=function(){gagal(t.error);};});});});})
+    .then(function(){DOK.kunci=baruK;p.style.color="";p.textContent="PIN sudah diganti.";btn.disabled=false;btn.textContent="Simpan PIN baru";["dkLama","dkBaru1","dkBaru2"].forEach(function(i){$(i).value="";});},function(){p.textContent="PIN lama salah, atau penggantian gagal. Dokumen tetap memakai PIN lama.";btn.disabled=false;btn.textContent="Simpan PIN baru";});};
+}
+function dokLihat(d){var k=DOK.kunci;if(!k)return HAL.dokumen();
+  dokTx("dok","readonly",function(s){return s.get(d.id);}).then(function(r){return dokBaca(k,r.penuh);}).then(function(b){
+    var url=URL.createObjectURL(new Blob([b],{type:"image/jpeg"})),o=document.createElement("div");o.id="dokLayar";
+    o.style.cssText="position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))";
+    o.innerHTML="<div style='display:flex;gap:8px;align-items:center;color:#fff;margin-bottom:8px'><b style='flex:1'>"+esc(d.info.label)+"</b><button class='btn' id='dkHapus' style='background:none;color:#f3a08f;border-color:#555'>Hapus</button><button class='btn' id='dkX' style='background:#fff;color:#000'>Tutup</button></div><div style='flex:1;overflow:auto;touch-action:pinch-zoom;display:flex;align-items:center;justify-content:center'><img data-dokurl src='"+url+"' alt='"+esc(d.info.label)+"' style='max-width:100%;max-height:100%;object-fit:contain'></div>";
+    document.body.appendChild(o);
+    var tutup=function(){URL.revokeObjectURL(url);o.remove();};$("dkX").onclick=tutup;
+    $("dkHapus").onclick=function(){if(this.dataset.y){dokTx("dok","readwrite",function(s){return s.delete(d.id);}).then(function(){tutup();DOK.daftar=null;HAL.dokumen();});return;}this.dataset.y="1";this.textContent="Yakin hapus?";};
+  },function(){HAL.dokumen();});}
 /* ---------- navigasi ---------- */
 var TAB={beranda:1,persiapan:1,manasik:1,peta:1,menu:1},BINGKAI={peta:1,langkah:1},petaSiap=false,halSiap=false;
 var antreAcara=[];
@@ -670,8 +759,8 @@ function buka(r,s){
   if(!HAL[r]&&!BINGKAI[r])r="beranda";rute=r;sub=s||null;hitung(r);
   var tab=TAB[r]?r:"menu";document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===tab);});
   var pw=$("petaWrap"),hw=$("halWrap");hw.style.display="none";
-  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261127b' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
-  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261127b#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
+  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261129a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
+  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261129a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
   else{pw.style.display="none";V.style.display="flex";HAL[r]();if(!s)V.scrollTop=0;}
   try{if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);}catch(e){}
 }
@@ -685,7 +774,7 @@ $("btnAkun").onclick=function(){buka("akun");};
 function polos(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();}
 var INDEKS=null;
 function bangunIndeks(){var X=[];function t(j,judul,ket,go,isi){X.push({j:j,judul:judul,ket:ket||"",go:go,cari:polos(judul+" "+(ket||"")+" "+(isi||""))});}
-  [["agenda","Agenda perjalanan","Kegiatan tiap hari di Madinah dan Makkah"],["belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli"],["persiapan","Checklist persiapan","Dokumen sampai perlengkapan"],["koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","Latihan fisik 30 hari","Program jalan kaki bertahap"],["langkah","Langkah 28 hari","Jadwal latihan bergambar"],["manasik","Manasik umrah","Langkah demi langkah, penghitung tawaf dan sa'i"],["doa","Doa dan dzikir","Bacaan selama perjalanan"],["info","Info perjalanan","Waktu, uang, cuaca"],["peta","Peta dan maket","Pintu, hotel, toilet, terminal bus"],["kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["darurat","Bila ada masalah","Tersesat, sakit, kehilangan"],["traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","Akun dan privasi","Login dan data Anda"],["tentang","Tentang dan sumber","Status tinjauan dan rujukan"]].forEach(function(x){t("Halaman",x[1],x[2],[x[0]]);});
+  [["agenda","Agenda perjalanan","Kegiatan tiap hari di Madinah dan Makkah"],["belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli"],["persiapan","Checklist persiapan","Dokumen sampai perlengkapan"],["koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","Latihan fisik 30 hari","Program jalan kaki bertahap"],["langkah","Langkah 28 hari","Jadwal latihan bergambar"],["manasik","Manasik umrah","Langkah demi langkah, penghitung tawaf dan sa'i"],["doa","Doa dan dzikir","Bacaan selama perjalanan"],["info","Info perjalanan","Waktu, uang, cuaca"],["peta","Peta dan maket","Pintu, hotel, toilet, terminal bus"],["kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","Dokumen perjalanan","Foto paspor, visa, kartu vaksin terkunci PIN"],["darurat","Bila ada masalah","Tersesat, sakit, kehilangan"],["traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","Akun dan privasi","Login dan data Anda"],["tentang","Tentang dan sumber","Status tinjauan dan rujukan"]].forEach(function(x){t("Halaman",x[1],x[2],[x[0]]);});
   M.manasik.forEach(function(m,i){t("Manasik",(i+1)+". "+m.judul,m.ringkas,["manasik",m.id],(m.kerjakan||[]).join(" ")+" "+(m.catatan||"")+" "+(m.baca||[]).map(function(b){return (b.lb||"")+" "+(b.lt||"")+" "+(b.id||"");}).join(" "));});
   var L=M.larangan;t("Manasik","Larangan selama ihram","Pria dan wanita, khusus pria, khusus wanita",["manasik"],L.semua.concat(L.pria,L.wanita).join(" "));
   t("Manasik","Miqat: tempat mulai ihram",M.miqat.pengantar,["manasik","miqat"],M.miqat.catatan.join(" ")+" Bir Ali Tan'im Jeddah");
