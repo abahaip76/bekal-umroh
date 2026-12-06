@@ -303,8 +303,8 @@ table.aturan{width:100%;border-collapse:collapse;font-size:.95rem}table.aturan t
   <div class="cari-isi" id="cariHasil"></div>
 </div></div>
 
-<script src="config.js?v=20261207a"></script>
-<script src="content.js?v=20261207a"></script>
+<script src="config.js?v=20261207b"></script>
+<script src="content.js?v=20261207b"></script>
 <script>
 (function(){
 "use strict";
@@ -687,7 +687,11 @@ function dokJson(k,o){return dokSandi(k,new TextEncoder().encode(JSON.stringify(
 function dokDariJson(k,x){return dokBaca(k,x).then(function(b){return JSON.parse(new TextDecoder().decode(b));});}
 function dokKunci(){DOK.kunci=null;DOK.daftar=null;clearTimeout(DOK.tLepas);document.querySelectorAll("[data-dokurl]").forEach(function(i){try{URL.revokeObjectURL(i.src);}catch(e){}});var o=$("dokLayar");if(o)o.remove();if(rute==="dokumen")HAL.dokumen();}
 function dokSegarkan(){clearTimeout(DOK.tLepas);if(DOK.kunci)DOK.tLepas=setTimeout(dokKunci,DOK.LAMA);}
-document.addEventListener("visibilitychange",function(){if(document.hidden&&DOK.kunci)dokKunci();});
+document.addEventListener("visibilitychange",function(){
+  if(!DOK.kunci)return;
+  if(document.hidden){if(DOK.pilih&&Date.now()-DOK.pilih<15000){clearTimeout(DOK.tPilih);DOK.tPilih=setTimeout(dokKunci,180000);}else dokKunci();}
+  else{clearTimeout(DOK.tPilih);DOK.pilih=0;}
+});
 ["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(DOK.kunci)dokSegarkan();},true);});
 function dokJeda(){try{var j=JSON.parse(localStorage.getItem("pu:dokSalah")||"{}");return j;}catch(e){return {};}}
 function dokGambar(file,maks,mutu){return new Promise(function(ok,gagal){var u=URL.createObjectURL(file),im=new Image();
@@ -736,7 +740,8 @@ function dokDaftar(h){
   V.innerHTML=h;
   $("dkTutup").onclick=function(){dokKunci();};
   V.querySelectorAll("[data-dk]").forEach(function(b){b.onclick=function(){dokLihat(L[+b.getAttribute("data-dk")]);};});
-  $("dkFile").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+  $("dkFile").onclick=function(){DOK.pilih=Date.now();};
+  $("dkFile").onchange=function(){DOK.pilih=0;clearTimeout(DOK.tPilih);var f=this.files&&this.files[0];this.value="";if(!f)return;
     $("dkTambah").innerHTML="<div class='kartu'><label class='isian'>Jenis dokumen<select id='dkJenis' style='border:1px solid var(--garis);border-radius:12px;padding:11px 12px;background:var(--kartu2);color:var(--tinta);font-size:1rem'>"+JENIS_DOK.map(function(j){return "<option>"+esc(j)+"</option>";}).join("")+"</select></label><label class='isian'>Nama (misalnya Paspor Ibu)<input id='dkLabel' maxlength='60' autocomplete='off'></label><p class='kecil' id='dkTPesan' style='min-height:1.2em'></p><button class='btn utama' id='dkSimpan'>Simpan terkunci</button> <button class='btn' id='dkBatalT'>Batal</button></div>";
     $("dkBatalT").onclick=function(){$("dkTambah").innerHTML="";};
     $("dkSimpan").onclick=function(){var jenis=$("dkJenis").value,label=$("dkLabel").value.trim()||jenis,btn=this;btn.disabled=true;btn.textContent="Mengunci...";var k=DOK.kunci;if(!k){HAL.dokumen();return;}
@@ -778,8 +783,8 @@ function buka(r,s){
   if(!HAL[r]&&!BINGKAI[r])r="beranda";rute=r;sub=s||null;hitung(r);
   var tab=TAB[r]?r:"menu";document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===tab);});
   var pw=$("petaWrap"),hw=$("halWrap");hw.style.display="none";
-  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261207a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
-  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261207a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
+  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261207b' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
+  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261207b#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
   else{pw.style.display="none";V.style.display="flex";HAL[r]();if(!s)V.scrollTop=0;}
   try{if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);}catch(e){}
 }
