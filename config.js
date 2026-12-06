@@ -3,8 +3,9 @@ window.APP_CONFIG = {
   name: "Bekal Umroh",
   tagline: "Persiapan, manasik, dan peta dalam satu aplikasi",
   /* Naikkan angka versi setiap kali ada pembaruan, lalu tambahkan catatannya di bagian paling atas riwayat. */
-  versi: "1.7.0",
+  versi: "1.8.0",
   riwayat: [
+    {v: "1.8.0", tgl: "7 Desember 2026", isi: ["Dokumen perjalanan kini bisa menyimpan PDF, misalnya itinerary, e-ticket, atau voucher hotel dari travel. PDF ikut dikunci PIN dan dibuka langsung di aplikasi"]},
     {v: "1.7.0", tgl: "6 Desember 2026", isi: ["Koper dan bagasi jadi checklist per tempat: tas selempang, koper kabin atau ransel, dan koper bagasi", "Isi checklist menyesuaikan laki-laki atau perempuan dan rute umrah dulu atau Madinah dulu", "Barang yang biasanya disediakan travel diberi tanda"]},
     {v: "1.6.0", tgl: "29 November 2026", isi: ["Dokumen perjalanan: simpan foto paspor, visa, kartu vaksin, dan dokumen lain, dikunci PIN dan dienkripsi di HP sendiri"]},
     {v: "1.5.0", tgl: "27 November 2026", isi: ["Catatan tinjauan di halaman Manasik diringkas jadi tanda *, penjelasannya di halaman Tentang", "Semua rujukan hadits di Manasik, Doa, dan Miqat dicocokkan ke kitab aslinya; label \"perlu dicek\" dihapus", "Beberapa nomor hadits dirapikan (takbir di Hajar Aswad Bukhari 1613, wanita memendekkan rambut Abu Dawud 1985, doa pulang safar Muslim 1342)"]},

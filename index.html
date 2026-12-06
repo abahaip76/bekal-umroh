@@ -303,8 +303,8 @@ table.aturan{width:100%;border-collapse:collapse;font-size:.95rem}table.aturan t
   <div class="cari-isi" id="cariHasil"></div>
 </div></div>
 
-<script src="config.js?v=20261206a"></script>
-<script src="content.js?v=20261206a"></script>
+<script src="config.js?v=20261207a"></script>
+<script src="content.js?v=20261207a"></script>
 <script>
 (function(){
 "use strict";
@@ -671,7 +671,10 @@ HAL.menu=function(){
 };
 /* ---------- dompet dokumen (terenkripsi, hanya di perangkat ini) ---------- */
 var DOK={db:null,kunci:null,daftar:null,tLepas:null,LAMA:180000,ITER:310000};
-var JENIS_DOK=["Paspor","Visa","Kartu vaksin meningitis","KTP","Tiket pesawat","Asuransi perjalanan","Kartu keluarga","Lainnya"];
+var JENIS_DOK=["Paspor","Visa","Kartu vaksin meningitis","KTP","Tiket pesawat","Itinerary dari travel","Voucher hotel","Asuransi perjalanan","Kartu keluarga","Lainnya"];
+var PDFJS=null;function pdfjsMuat(){if(PDFJS)return PDFJS;PDFJS=import("./vendor/pdfjs/pdf.min.mjs").then(function(m){m.GlobalWorkerOptions.workerSrc="./vendor/pdfjs/pdf.worker.min.mjs";return m;});PDFJS.catch(function(){PDFJS=null;});return PDFJS;}
+function pdfBuka(buf){return pdfjsMuat().then(function(m){return m.getDocument({data:new Uint8Array(buf),isEvalSupported:false,enableXfa:false}).promise;});}
+function pdfKecil(buf){return pdfBuka(buf.slice(0)).then(function(doc){return doc.getPage(1).then(function(pg){var v=pg.getViewport({scale:1}),sk=360/Math.max(v.width,v.height),vp=pg.getViewport({scale:sk}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){var n=doc.numPages;doc.destroy();return new Promise(function(ok){c.toBlob(function(b){b.arrayBuffer().then(function(a){ok({kecil:a,hal:n});});},"image/jpeg",.7);});});});});}
 function dokBuka(){return new Promise(function(ok,gagal){if(DOK.db)return ok(DOK.db);if(!window.indexedDB)return gagal(new Error("idb"));
   var r=indexedDB.open("bekal-umroh-dok",1);r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains("meta"))d.createObjectStore("meta");if(!d.objectStoreNames.contains("dok"))d.createObjectStore("dok",{keyPath:"id"});};
   r.onsuccess=function(){DOK.db=r.result;ok(DOK.db);};r.onerror=function(){gagal(r.error);};});}
@@ -702,9 +705,9 @@ HAL.dokumen=function(){
     var tampil=function(){dokDaftar(h);};if(DOK.daftar)tampil();else{V.innerHTML=h+"<p class='kecil'>Membuka dokumen...</p>";dokMuat().then(tampil,function(){V.innerHTML=h+"<div class='peringatan'>Dokumen gagal dibuka.</div>";});}
   },function(){V.innerHTML=h+"<div class='peringatan'>Penyimpanan di browser ini tidak bisa dipakai. Mode penyamaran (incognito) biasanya memblokirnya.</div>";});
 };
-function dokInfoAman(){return "<div class='kartu'><h2>Seberapa aman?</h2><ul class='rapi'><li>Gambar dikunci (dienkripsi AES-256) dengan PIN Anda sebelum disimpan, dan hanya ada di HP ini. Tidak dikirim ke server, tidak ikut login Google, tidak ikut berkas cadangan.</li><li>Lokasi dan info kamera di foto dibuang saat disimpan.</li><li>Dokumen terkunci lagi saat Anda pindah aplikasi atau 3 menit tidak menyentuh layar.</li><li>PIN tidak bisa dipulihkan. Lupa PIN berarti dokumen harus dihapus dan difoto ulang.</li><li>Ini salinan cadangan. Tetap bawa dokumen asli, dan simpan juga fotokopinya terpisah di tas.</li></ul></div>";}
+function dokInfoAman(){return "<div class='kartu'><h2>Seberapa aman?</h2><ul class='rapi'><li>Foto dan PDF dikunci (dienkripsi AES-256) dengan PIN Anda sebelum disimpan, dan hanya ada di HP ini. Tidak dikirim ke server, tidak ikut login Google, tidak ikut berkas cadangan.</li><li>Bisa menyimpan foto dan berkas PDF, misalnya itinerary atau voucher dari travel. Lokasi dan info kamera di foto dibuang saat disimpan.</li><li>Dokumen terkunci lagi saat Anda pindah aplikasi atau 3 menit tidak menyentuh layar.</li><li>PIN tidak bisa dipulihkan. Lupa PIN berarti dokumen harus dihapus dan difoto ulang.</li><li>Ini salinan cadangan. Tetap bawa dokumen asli, dan simpan juga fotokopinya terpisah di tas.</li></ul></div>";}
 function dokPasang(h){
-  V.innerHTML=h+"<p class='kecil' style='margin:0'>Simpan foto paspor, visa, kartu vaksin, dan dokumen lain. Berguna bila dokumen asli hilang atau diminta petugas travel.</p><div class='kartu'><h2>Buat PIN dokumen</h2><p class='kecil' style='margin-top:0'>Minimal 6 angka atau huruf. Jangan pakai tanggal lahir atau 123456.</p>"+
+  V.innerHTML=h+"<p class='kecil' style='margin:0'>Simpan foto paspor, visa, kartu vaksin, serta PDF itinerary dan dokumen lain dari travel. Berguna bila dokumen asli hilang atau diminta petugas travel.</p><div class='kartu'><h2>Buat PIN dokumen</h2><p class='kecil' style='margin-top:0'>Minimal 6 angka atau huruf. Jangan pakai tanggal lahir atau 123456.</p>"+
   "<label class='isian'>PIN baru<input id='dkP1' type='password' inputmode='numeric' autocomplete='new-password' maxlength='32'></label><label class='isian'>Ulangi PIN<input id='dkP2' type='password' inputmode='numeric' autocomplete='new-password' maxlength='32'></label><p class='kecil' id='dkPesan' style='color:var(--awas);min-height:1.2em'></p><button class='btn utama' id='dkBuat'>Buat PIN</button></div>"+dokInfoAman();
   $("dkBuat").onclick=function(){var a=$("dkP1").value,b=$("dkP2").value,p=$("dkPesan");
     if(a.length<6){p.textContent="PIN minimal 6 karakter.";return;}if(/^(\d)\1+$/.test(a)||"0123456789".indexOf(a)>=0||"9876543210".indexOf(a)>=0){p.textContent="PIN terlalu mudah ditebak.";return;}if(a!==b){p.textContent="Kedua PIN tidak sama.";return;}
@@ -725,10 +728,10 @@ function dokMasuk(h,meta){
 }
 function dokDaftar(h){
   var L=DOK.daftar||[];
-  h+="<div style='display:flex;gap:8px;flex-wrap:wrap'><label class='btn utama' style='cursor:pointer'>+ Tambah foto dokumen<input type='file' accept='image/*' id='dkFile' style='display:none'></label><button class='btn' id='dkTutup'>Kunci sekarang</button></div>";
+  h+="<div style='display:flex;gap:8px;flex-wrap:wrap'><label class='btn utama' style='cursor:pointer'>+ Tambah foto atau PDF<input type='file' accept='image/*,application/pdf,.pdf' id='dkFile' style='display:none'></label><button class='btn' id='dkTutup'>Kunci sekarang</button></div>";
   h+="<div id='dkTambah'></div>";
-  if(!L.length)h+="<div class='kartu'><p style='margin:0'>Belum ada dokumen. Foto paspor halaman identitas, visa, dan kartu vaksin meningitis lebih dulu, karena tiga ini yang paling sering diminta.</p></div>";
-  else h+="<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px'>"+L.map(function(d,i){return "<button class='kartu' data-dk='"+i+"' style='padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;margin:0'><img data-dokurl src='"+d.kecil+"' alt='' style='width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block'><b style='display:block;margin-top:6px;font-size:.92rem'>"+esc(d.info.label)+"</b><span class='kecil'>"+esc(d.info.jenis||"")+"</span></button>";}).join("")+"</div>";
+  if(!L.length)h+="<div class='kartu'><p style='margin:0'>Belum ada dokumen. Mulai dari foto paspor halaman identitas, visa, dan kartu vaksin meningitis, karena ketiganya paling sering diminta. PDF itinerary dari travel juga bisa disimpan di sini.</p></div>";
+  else h+="<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px'>"+L.map(function(d,i){return "<button class='kartu' data-dk='"+i+"' style='padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;margin:0'><img data-dokurl src='"+d.kecil+"' alt='' style='width:100%;aspect-ratio:4/3;object-fit:cover;object-position:"+(d.info.tipe==="pdf"?"top":"center")+";border-radius:10px;display:block;background:#fff'><b style='display:block;margin-top:6px;font-size:.92rem'>"+esc(d.info.label)+"</b><span class='kecil'>"+(d.info.tipe==="pdf"?"PDF"+(d.info.hal?", "+d.info.hal+" hal · ":" · "):"")+esc(d.info.jenis||"")+"</span></button>";}).join("")+"</div>";
   h+="<details class='kartu'><summary style='cursor:pointer;font-weight:600'>Ganti PIN</summary><label class='isian'>PIN lama<input id='dkLama' type='password' autocomplete='current-password' maxlength='32'></label><label class='isian'>PIN baru<input id='dkBaru1' type='password' autocomplete='new-password' maxlength='32'></label><label class='isian'>Ulangi PIN baru<input id='dkBaru2' type='password' autocomplete='new-password' maxlength='32'></label><p class='kecil' id='dkGPesan' style='min-height:1.2em'></p><button class='btn' id='dkGanti'>Simpan PIN baru</button></details>"+dokInfoAman();
   V.innerHTML=h;
   $("dkTutup").onclick=function(){dokKunci();};
@@ -737,9 +740,12 @@ function dokDaftar(h){
     $("dkTambah").innerHTML="<div class='kartu'><label class='isian'>Jenis dokumen<select id='dkJenis' style='border:1px solid var(--garis);border-radius:12px;padding:11px 12px;background:var(--kartu2);color:var(--tinta);font-size:1rem'>"+JENIS_DOK.map(function(j){return "<option>"+esc(j)+"</option>";}).join("")+"</select></label><label class='isian'>Nama (misalnya Paspor Ibu)<input id='dkLabel' maxlength='60' autocomplete='off'></label><p class='kecil' id='dkTPesan' style='min-height:1.2em'></p><button class='btn utama' id='dkSimpan'>Simpan terkunci</button> <button class='btn' id='dkBatalT'>Batal</button></div>";
     $("dkBatalT").onclick=function(){$("dkTambah").innerHTML="";};
     $("dkSimpan").onclick=function(){var jenis=$("dkJenis").value,label=$("dkLabel").value.trim()||jenis,btn=this;btn.disabled=true;btn.textContent="Mengunci...";var k=DOK.kunci;if(!k){HAL.dokumen();return;}
-      Promise.all([dokGambar(f,2000,.86),dokGambar(f,360,.7)]).then(function(g){return Promise.all([dokJson(k,{label:label,jenis:jenis,tgl:new Date().toISOString()}),dokSandi(k,g[1]),dokSandi(k,g[0])]);})
+      var isPdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name||"");
+      if(isPdf&&f.size>25*1024*1024){$("dkTPesan").textContent="PDF terlalu besar (maksimal 25 MB).";btn.disabled=false;btn.textContent="Simpan terkunci";return;}
+      (isPdf?f.arrayBuffer().then(function(buf){return pdfKecil(buf).then(function(t){return [buf,t.kecil,t.hal];});}):Promise.all([dokGambar(f,2000,.86),dokGambar(f,360,.7)]))
+      .then(function(g){var info={label:label,jenis:jenis,tgl:new Date().toISOString()};if(isPdf){info.tipe="pdf";info.hal=g[2];}return Promise.all([dokJson(k,info),dokSandi(k,g[1]),dokSandi(k,g[0])]);})
       .then(function(e){var id=Array.from(dokAcak(9)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");return dokTx("dok","readwrite",function(s){return s.put({id:id,info:e[0],kecil:e[1],penuh:e[2]});});})
-      .then(function(){aksi();DOK.daftar=null;HAL.dokumen();},function(){$("dkTPesan").textContent="Gambar gagal disimpan. Coba foto lain, atau kosongkan sedikit memori HP.";btn.disabled=false;btn.textContent="Simpan terkunci";});};};
+      .then(function(){aksi();DOK.daftar=null;HAL.dokumen();},function(){$("dkTPesan").textContent="Berkas gagal disimpan. PDF yang dikunci kata sandi belum bisa dipakai. Coba berkas lain, atau kosongkan sedikit memori HP.";btn.disabled=false;btn.textContent="Simpan terkunci";});};};
   $("dkGanti").onclick=function(){var a=$("dkLama").value,b=$("dkBaru1").value,c=$("dkBaru2").value,p=$("dkGPesan"),btn=this;p.style.color="var(--awas)";
     if(b.length<6){p.textContent="PIN baru minimal 6 karakter.";return;}if(b!==c){p.textContent="PIN baru tidak sama.";return;}
     btn.disabled=true;btn.textContent="Mengunci ulang...";var lamaK,baruK,garam=dokAcak(16);
@@ -751,11 +757,14 @@ function dokDaftar(h){
 }
 function dokLihat(d){var k=DOK.kunci;if(!k)return HAL.dokumen();
   dokTx("dok","readonly",function(s){return s.get(d.id);}).then(function(r){return dokBaca(k,r.penuh);}).then(function(b){
-    var url=URL.createObjectURL(new Blob([b],{type:"image/jpeg"})),o=document.createElement("div");o.id="dokLayar";
+    var pdf=d.info.tipe==="pdf",url=pdf?"":URL.createObjectURL(new Blob([b],{type:"image/jpeg"})),o=document.createElement("div");o.id="dokLayar";
     o.style.cssText="position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))";
-    o.innerHTML="<div style='display:flex;gap:8px;align-items:center;color:#fff;margin-bottom:8px'><b style='flex:1'>"+esc(d.info.label)+"</b><button class='btn' id='dkHapus' style='background:none;color:#f3a08f;border-color:#555'>Hapus</button><button class='btn' id='dkX' style='background:#fff;color:#000'>Tutup</button></div><div style='flex:1;overflow:auto;touch-action:pinch-zoom;display:flex;align-items:center;justify-content:center'><img data-dokurl src='"+url+"' alt='"+esc(d.info.label)+"' style='max-width:100%;max-height:100%;object-fit:contain'></div>";
+    o.innerHTML="<div style='display:flex;gap:8px;align-items:center;color:#fff;margin-bottom:8px'><b style='flex:1'>"+esc(d.info.label)+"</b><button class='btn' id='dkHapus' style='background:none;color:#f3a08f;border-color:#555'>Hapus</button><button class='btn' id='dkX' style='background:#fff;color:#000'>Tutup</button></div><div id='dkIsi' style='flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;display:flex;flex-direction:column;align-items:center;justify-content:"+(pdf?"flex-start":"center")+";gap:8px'>"+(pdf?"<p id='dkMuat' style='color:#ccc'>Membuka PDF...</p>":"<img data-dokurl src='"+url+"' alt='"+esc(d.info.label)+"' style='max-width:100%;max-height:100%;object-fit:contain'>")+"</div>";
     document.body.appendChild(o);
-    var tutup=function(){URL.revokeObjectURL(url);o.remove();};$("dkX").onclick=tutup;
+    var docRef=null,tutup=function(){if(url)URL.revokeObjectURL(url);if(docRef){try{docRef.destroy();}catch(e){}}o.remove();};$("dkX").onclick=tutup;
+    if(pdf){var isi=$("dkIsi");pdfBuka(b).then(function(doc){docRef=doc;var lebar=Math.min(isi.clientWidth,900),dpr=Math.min(window.devicePixelRatio||1,2),n=doc.numPages,i=1;$("dkMuat").remove();
+      var satu=function(){if(i>n||!o.isConnected)return;var no=i++;doc.getPage(no).then(function(pg){var v=pg.getViewport({scale:1}),sk=lebar/v.width,vp=pg.getViewport({scale:sk*dpr}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);c.style.cssText="width:"+Math.round(lebar)+"px;max-width:100%;height:auto;background:#fff;border-radius:4px";isi.appendChild(c);return pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;}).then(satu,satu);};satu();
+    },function(){var m=$("dkMuat");if(m)m.textContent="PDF gagal dibuka di HP ini.";});}
     $("dkHapus").onclick=function(){if(this.dataset.y){dokTx("dok","readwrite",function(s){return s.delete(d.id);}).then(function(){tutup();DOK.daftar=null;HAL.dokumen();});return;}this.dataset.y="1";this.textContent="Yakin hapus?";};
   },function(){HAL.dokumen();});}
 /* ---------- navigasi ---------- */
@@ -769,8 +778,8 @@ function buka(r,s){
   if(!HAL[r]&&!BINGKAI[r])r="beranda";rute=r;sub=s||null;hitung(r);
   var tab=TAB[r]?r:"menu";document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===tab);});
   var pw=$("petaWrap"),hw=$("halWrap");hw.style.display="none";
-  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261206a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
-  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261206a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
+  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261207a' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
+  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261207a#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
   else{pw.style.display="none";V.style.display="flex";HAL[r]();if(!s)V.scrollTop=0;}
   try{if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);}catch(e){}
 }
