@@ -3,8 +3,9 @@ window.APP_CONFIG = {
   name: "Bekal Umroh",
   tagline: "Persiapan, manasik, dan peta dalam satu aplikasi",
   /* Naikkan angka versi setiap kali ada pembaruan, lalu tambahkan catatannya di bagian paling atas riwayat. */
-  versi: "1.11.0",
+  versi: "1.12.0",
   riwayat: [
+    {v: "1.12.0", tgl: "16 Desember 2026", isi: ["Halaman baru Shalat jenazah: tata cara empat takbir dan doa-doanya, karena shalat jenazah hampir selalu digelar setelah shalat fardhu di Haramain","Tiga dzikir pagi petang yang populer ditambahkan dengan catatan derajat haditsnya"]},
     {v: "1.11.0", tgl: "16 Desember 2026", isi: ["Kelompok baru Dzikir pagi dan petang: 12 bacaan dari riwayat yang sahih dan hasan, lengkap dengan jumlah bacaan dan lafaz untuk petang hari"]},
     {v: "1.10.1", tgl: "16 Desember 2026", isi: ["Tambahan doa masuk masjid, doa saat melihat kota yang akan dimasuki, dan doa masuk pasar"]},
     {v: "1.10.0", tgl: "16 Desember 2026", isi: ["Kumpulan doa bertambah 33 doa Rabbana dari Al-Qur'an, lengkap dengan terjemahan Kemenag RI dan tautan ke ayatnya"]},

@@ -303,8 +303,8 @@ table.aturan{width:100%;border-collapse:collapse;font-size:.95rem}table.aturan t
   <div class="cari-isi" id="cariHasil"></div>
 </div></div>
 
-<script src="config.js?v=20261216d"></script>
-<script src="content.js?v=20261216d"></script>
+<script src="config.js?v=20261216e"></script>
+<script src="content.js?v=20261216e"></script>
 <script>
 (function(){
 "use strict";
@@ -344,7 +344,7 @@ function hotelKartu(s,nama){var j=jalan(s);if(!j)return "<div class='baris'><div
   return "<div><b>"+nama+": "+esc(j.h.n)+"</b><div class='kecil'>"+esc(j.h.gate)+", ±"+Math.round(j.h.d/10)*10+" m garis lurus"+(j.h.main&&j.h.main!==j.h.gate?". Pintu utama terdekat: "+esc(j.h.main):"")+"</div><div class='kecil'>Perkiraan kasar jalan kaki untuk lima waktu salat: "+km(j.harian)+" sehari"+(s==="mk"?", dan sekitar "+km(j.umrah)+" pada hari umrah":"")+".</div></div>";}
 var GRUP_MENU=[
   ["Persiapan",[["persiapan","persiapan","Checklist persiapan","Dokumen sampai perlengkapan","cek"],["koper","koper","Koper dan bagasi","Isi tas, kabin, bagasi","kop"],["latihan","latihan","Latihan fisik","Program jalan 30 hari","lat"],["langkah","langkah","Langkah 28 hari","Jadwal latihan bergambar"]]],
-  ["Ilmu dan panduan",[["manasik","manasik","Manasik umrah","Langkah demi langkah","man"],["doa","doa","Kumpulan doa","Doa harian dan perjalanan, bisa dicari"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
+  ["Ilmu dan panduan",[["manasik","manasik","Manasik umrah","Langkah demi langkah","man"],["doa","doa","Kumpulan doa","Doa harian dan perjalanan, bisa dicari"],["jenazah","jenazah","Shalat jenazah","Tata cara dan doanya"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
   ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["peta","peta","Peta dan maket","Pintu, hotel, toilet"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","dokumen","Dokumen perjalanan","Paspor, visa, kartu vaksin"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]]
 ];
 function lencana(k){if(k==="kop"){var jk=S.jk||"pria",rt=S.rute||"u",L=M.koper.daftar.filter(function(x){return (!x.jk||x.jk===jk)&&(!x.rute||x.rute===rt);}),C=S.kop||{};return L.filter(function(x){return C[x.id];}).length+"/"+L.length;}if(k==="cek"){var n=0,d=0;M.checklist.forEach(function(g){g.butir.forEach(function(b,i){n++;if(S.cek[g.id+i])d++;});});return d+"/"+n;}
@@ -542,7 +542,7 @@ HAL.doa=function(){
   h+="<input id='doaQ' type='search' placeholder='Cari doa, misalnya: sedih, utang, safar, istighfar' autocomplete='off' style='width:100%;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;background:var(--kartu);color:var(--tinta);font-size:1rem'>";
   h+="<div id='doaIdx' class='chip-baris'>"+DOA_KAT.map(function(k,i){var n=M.doa.filter(function(d){return d.k===k;}).length;return "<button data-kat='"+i+"'>"+esc(k)+" · "+n+"</button>";}).join("")+"</div>";
   h+="<div id='doaHasil' class='kecil' style='display:none'></div><div id='doaDaftar'>"+DOA_KAT.map(function(k,i){return "<section data-sek='"+i+"'><h3 id='doaK"+i+"' style='margin:18px 0 6px;font-size:1.02rem'>"+esc(k)+"</h3>"+M.doa.filter(function(d){return d.k===k;}).map(function(d){
-    return "<details class='kartu' data-n='"+d.n+"' style='padding:0;margin:0 0 8px'"+(String(sub)===String(d.n)?" open":"")+"><summary style='padding:12px 14px;cursor:pointer;font-weight:600'><span class='kecil' style='font-weight:400'>"+d.n+".</span> "+esc(d.lb)+"</summary><div style='padding:0 14px 12px'>"+bacaHTML({ar:d.ar,lt:d.lt,id:d.id,r:d.r,s:d.s}).replace("class='baca'","class='baca' style='border:0;padding:0;background:none;margin:0'")+(d.q?"<a class='kecil' href='"+esc(d.q)+"' target='_blank' rel='noopener'>"+(d.q.indexOf("quran.com")>=0?"Buka ayat di Quran.com ↗":"Cek teks hadits di kitab aslinya ↗")+"</a>":"")+"</div></details>";}).join("")+"</section>";}).join("")+"</div>";
+    return "<details class='kartu' data-n='"+d.n+"' style='padding:0;margin:0 0 8px'"+(String(sub)===String(d.n)?" open":"")+"><summary style='padding:12px 14px;cursor:pointer;font-weight:600'><span class='kecil' style='font-weight:400'>"+d.n+".</span> "+esc(d.lb)+"</summary><div style='padding:0 14px 12px'>"+bacaHTML({ar:d.ar,lt:d.lt,id:d.id,r:d.r,s:d.s}).replace("class='baca'","class='baca' style='border:0;padding:0;background:none;margin:0'")+(d.cat?"<div class='kecil' style='margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(201,138,43,.13);border-left:3px solid #c98a2b'><b>Catatan derajat hadits:</b> "+esc(d.cat)+"</div>":"")+(d.q?"<a class='kecil' href='"+esc(d.q)+"' target='_blank' rel='noopener'>"+(d.q.indexOf("quran.com")>=0?"Buka ayat di Quran.com ↗":"Cek teks hadits di kitab aslinya ↗")+"</a>":"")+"</div></details>";}).join("")+"</section>";}).join("")+"</div>";
   h+="<div class='kartu'><h2>Tentang Madinah</h2><ul class='rapi'>"+M.madinah.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
   V.innerHTML=h;
   var q=$("doaQ"),hasil=$("doaHasil"),idx=$("doaIdx");
@@ -553,6 +553,16 @@ HAL.doa=function(){
     idx.style.display=t?"none":"";hasil.style.display=t?"":"none";hasil.textContent=t?(n?n+" doa cocok dengan “"+t+"”. Ketuk judul untuk membuka.":"Tidak ada doa yang cocok. Coba kata lain, misalnya “rezeki” atau “ampun”."):"";};
   q.oninput=saring;
   if(sub!=null){var el=V.querySelector("details[data-n='"+sub+"']");if(el)setTimeout(function(){el.scrollIntoView({block:"start"});},30);}
+};
+HAL.jenazah=function(){var J=M.jenazah,cari=function(lb){return M.doa.filter(function(d){return d.lb===lb;})[0];},
+  sumber=function(r,q){return dalilHTML([{t:"Rujukan",r:r}])+(q?"<a class='kecil' href='"+esc(q)+"' target='_blank' rel='noopener'>Cek teks hadits di kitab aslinya ↗</a>":"");};
+  var h="<h2 class='judul-hal'>Shalat jenazah</h2>"+J.pengantar.map(function(x){return "<p style='margin:0 0 10px'>"+esc(x)+"</p>";}).join("");
+  h+="<div class='kartu'><h2>Tata cara</h2><ol class='kerja' style='margin:0;padding-left:20px'>"+J.langkah.map(function(l){var d=l.doa?cari(l.doa):null;
+    return "<li style='margin-bottom:14px'><b>"+esc(l.judul)+"</b><div>"+esc(l.isi)+"</div>"+(d?bacaHTML({ar:d.ar,lt:d.lt,id:d.id,r:d.r})+(d.q?"<a class='kecil' href='"+esc(d.q)+"' target='_blank' rel='noopener'>Cek teks hadits di kitab aslinya ↗</a>":""):"")+(l.r?sumber(l.r,l.q):"")+"</li>";}).join("")+"</ol></div>";
+  h+="<div class='kartu'><h2>Perlu diperhatikan</h2><ul class='rapi'>"+J.catatan.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+  h+="<div class='kartu'><h2>Doa pilihan lain</h2>"+M.doa.filter(function(d){return d.k==="Shalat jenazah"&&d.lb!=="Shalawat setelah takbir kedua"&&d.lb!=="Doa untuk mayit setelah takbir ketiga";}).map(function(d){return "<div style='margin-bottom:14px'>"+bacaHTML({lb:d.lb,ar:d.ar,lt:d.lt,id:d.id,r:d.r})+(d.q?"<a class='kecil' href='"+esc(d.q)+"' target='_blank' rel='noopener'>Cek teks hadits di kitab aslinya ↗</a>":"")+"</div>";}).join("")+"</div>";
+  h+="<div class='kartu'><h2>Keutamaannya</h2><p style='margin:0'>"+esc(J.fadhilah.t)+"</p>"+sumber(J.fadhilah.r,J.fadhilah.q)+"</div>";
+  V.innerHTML=h;
 };
 HAL.darurat=function(){
   V.innerHTML="<h2 class='judul-hal'>Bila ada masalah</h2>"+M.darurat.map(function(d,i){return "<details"+((sub==null?i===0:String(i)===String(sub))?" open":"")+"><summary>"+esc(d.judul)+"</summary><div class='isi'><ol class='kerja' style='margin-top:0'>"+d.langkah.map(function(l){return "<li>"+esc(l)+"</li>";}).join("")+"</ol></div></details>";}).join("")+"<div class='baris'><button class='btn utama tumbuh' data-r='kartu'>Buka Kartu perjalanan</button><button class='btn tumbuh' data-r='peta'>Buka Peta</button></div>";
@@ -678,7 +688,7 @@ HAL.tentang=function(){
 };
 HAL.menu=function(){
   var G=[["Persiapan",[["koper","koper","Koper dan bagasi","Isi tas, kabin, bagasi","kop"],["latihan","latihan","Latihan fisik","Program jalan 30 hari","lat"],["langkah","langkah","Langkah 28 hari","Jadwal latihan bergambar"]]],
-    ["Ilmu dan panduan",[["doa","doa","Kumpulan doa","Doa harian dan perjalanan, bisa dicari"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
+    ["Ilmu dan panduan",[["doa","doa","Kumpulan doa","Doa harian dan perjalanan, bisa dicari"],["jenazah","jenazah","Shalat jenazah","Tata cara dan doanya"],["info","info","Info perjalanan","Waktu, uang, cuaca"]]],
     ["Di sana",[["agenda","agenda","Agenda perjalanan","Kegiatan tiap hari","agd"],["kartu","kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","dokumen","Dokumen perjalanan","Paspor, visa, kartu vaksin"],["belanja","belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli","blj"],["darurat","darurat","Bila ada masalah","Tersesat, sakit, kehilangan"]]],
     ["Aplikasi",[["traktir","traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","akun","Akun dan privasi","Login dan data Anda"],["tentang","tentang","Tentang dan sumber","Status tinjauan dan rujukan"]]]];
   if(adalahAdmin()&&CFG.goatcounterKode)G.push(["Admin",[["statistik","statistik","Statistik","Kunjungan dan pengguna baru"]]]);
@@ -798,8 +808,8 @@ function buka(r,s){
   if(!HAL[r]&&!BINGKAI[r])r="beranda";rute=r;sub=s||null;hitung(r);
   var tab=TAB[r]?r:"menu";document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===tab);});
   var pw=$("petaWrap"),hw=$("halWrap");hw.style.display="none";
-  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261216d' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
-  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261216d#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
+  if(r==="langkah"){if(!halSiap){hw.innerHTML="<iframe src='langkah-menuju-umrah.html?v=20261216e' title='Langkah Menuju Umrah'></iframe>";halSiap=true;}hw.style.display="block";pw.style.display="none";V.style.display="none";}
+  else if(r==="peta"){if(!petaSiap){pw.innerHTML="<iframe src='peta.html?v=20261216e#embed"+(s==="md"?"-md":"")+"' title='Peta Masjidil Haram dan Masjid Nabawi' allowfullscreen></iframe>";petaSiap=true;}pw.style.display="block";V.style.display="none";}
   else{pw.style.display="none";V.style.display="flex";HAL[r]();if(!s)V.scrollTop=0;}
   try{if(location.hash.slice(1)!==r)history.replaceState(null,"","#"+r);}catch(e){}
 }
@@ -813,13 +823,14 @@ $("btnAkun").onclick=function(){buka("akun");};
 function polos(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();}
 var INDEKS=null;
 function bangunIndeks(){var X=[];function t(j,judul,ket,go,isi){X.push({j:j,judul:judul,ket:ket||"",go:go,cari:polos(judul+" "+(ket||"")+" "+(isi||""))});}
-  [["agenda","Agenda perjalanan","Kegiatan tiap hari di Madinah dan Makkah"],["belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli"],["persiapan","Checklist persiapan","Dokumen sampai perlengkapan"],["koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","Latihan fisik 30 hari","Program jalan kaki bertahap"],["langkah","Langkah 28 hari","Jadwal latihan bergambar"],["manasik","Manasik umrah","Langkah demi langkah, penghitung tawaf dan sa'i"],["doa","Kumpulan doa","Bacaan selama perjalanan"],["info","Info perjalanan","Waktu, uang, cuaca"],["peta","Peta dan maket","Pintu, hotel, toilet, terminal bus"],["kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","Dokumen perjalanan","Foto paspor, visa, kartu vaksin terkunci PIN"],["darurat","Bila ada masalah","Tersesat, sakit, kehilangan"],["traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","Akun dan privasi","Login dan data Anda"],["tentang","Tentang dan sumber","Status tinjauan dan rujukan"]].forEach(function(x){t("Halaman",x[1],x[2],[x[0]]);});
+  [["agenda","Agenda perjalanan","Kegiatan tiap hari di Madinah dan Makkah"],["belanja","Belanja dan oleh-oleh","Daftar yang mau dibeli"],["persiapan","Checklist persiapan","Dokumen sampai perlengkapan"],["koper","Koper dan bagasi","Isi tas, kabin, bagasi"],["latihan","Latihan fisik 30 hari","Program jalan kaki bertahap"],["langkah","Langkah 28 hari","Jadwal latihan bergambar"],["manasik","Manasik umrah","Langkah demi langkah, penghitung tawaf dan sa'i"],["doa","Kumpulan doa","Bacaan selama perjalanan"],["jenazah","Shalat jenazah","Tata cara dan doa, sering digelar di Haramain"],["info","Info perjalanan","Waktu, uang, cuaca"],["peta","Peta dan maket","Pintu, hotel, toilet, terminal bus"],["kartu","Kartu perjalanan","Untuk ditunjukkan ke petugas"],["dokumen","Dokumen perjalanan","Foto paspor, visa, kartu vaksin terkunci PIN"],["darurat","Bila ada masalah","Tersesat, sakit, kehilangan"],["traktir","Traktir pengembang","Gratis, traktir bila bermanfaat"],["akun","Akun dan privasi","Login dan data Anda"],["tentang","Tentang dan sumber","Status tinjauan dan rujukan"]].forEach(function(x){t("Halaman",x[1],x[2],[x[0]]);});
   M.manasik.forEach(function(m,i){t("Manasik",(i+1)+". "+m.judul,m.ringkas,["manasik",m.id],(m.kerjakan||[]).join(" ")+" "+(m.catatan||"")+" "+(m.baca||[]).map(function(b){return (b.lb||"")+" "+(b.lt||"")+" "+(b.id||"");}).join(" "));});
   var L=M.larangan;t("Manasik","Larangan selama ihram","Pria dan wanita, khusus pria, khusus wanita",["manasik"],L.semua.concat(L.pria,L.wanita).join(" "));
   t("Manasik","Miqat: tempat mulai ihram",M.miqat.pengantar,["manasik","miqat"],M.miqat.catatan.join(" ")+" Bir Ali Tan'im Jeddah");
   M.miqat.daftar.forEach(function(q){t("Miqat",q.n,q.untuk+", "+q.jarak+" dari Makkah",["manasik","miqat"],q.ket);});
   M.checklist.forEach(function(g){g.butir.forEach(function(b,i){t("Persiapan",b,g.judul,["persiapan",g.id,g.id+i]);});});
   M.doa.forEach(function(d){t("Doa",d.lb||"Doa",d.k,["doa",String(d.n)],d.lt+" "+d.id+" "+d.r);});
+  M.jenazah.langkah.forEach(function(l){t("Shalat jenazah",l.judul,"Tata cara shalat jenazah",["jenazah"],l.isi);});
   M.madinah.forEach(function(x){t("Madinah",x.split(". ")[0].replace(/\.$/,""),"Doa dan dzikir, bagian Tentang Madinah",["doa"],x);});
   M.darurat.forEach(function(d,i){t("Darurat",d.judul,d.langkah[0],["darurat",i],d.langkah.join(" "));});
   var K=M.koper;["s","k","b"].forEach(function(k){var I=K.tasInfo[k];t("Koper",I.judul,I.ket,["koper"],K.daftar.filter(function(x){return x.tas===k;}).map(function(x){return x.t;}).join(" "));});K.aturan.forEach(function(r){t("Koper",r[0],"Kabin: "+r[1]+", bagasi: "+r[2],["koper"],r[3]||"");});
