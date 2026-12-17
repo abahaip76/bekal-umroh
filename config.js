@@ -3,8 +3,9 @@ window.APP_CONFIG = {
   name: "Bekal Umroh",
   tagline: "Persiapan, manasik, dan peta dalam satu aplikasi",
   /* Naikkan angka versi setiap kali ada pembaruan, lalu tambahkan catatannya di bagian paling atas riwayat. */
-  versi: "1.13.0",
+  versi: "1.13.1",
   riwayat: [
+    {v: "1.13.1", tgl: "17 Desember 2026", isi: ["Tautan sumber Qaf dipindah ke akhir teks bagikan, dan tautan Bekal Umroh kini tampil dengan gambar preview di WhatsApp"]},
     {v: "1.13.0", tgl: "17 Desember 2026", isi: ["Tombol Bagikan dan Salin teks di setiap doa. Teks yang dibagikan memuat Arab, latin, arti, rujukan, dan tautan yang langsung membuka doa tersebut di aplikasi"]},
     {v: "1.12.3", tgl: "17 Desember 2026", isi: ["Doa Allaahumma habbib ilainal iimaan ditambahkan di kelompok Iman dan hati"]},
     {v: "1.12.2", tgl: "17 Desember 2026", isi: ["Dua doa baru di kelompok Iman dan hati: dimudahkan berbuat kebaikan dan meninggalkan kemungkaran, serta takut kepada Allah yang menghalangi dari maksiat"]},
